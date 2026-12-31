@@ -1,0 +1,29 @@
+import csv
+
+data = [
+    ["Ali", 85],
+    ["Rahul", 90],
+    ["Ali", 85],
+    ["Aman", 75],
+    ["Sara", ""],
+    ["Riya", 95]
+]
+
+cleaned = []
+
+for row in data:
+    if row[1] != "" and row not in cleaned:
+        cleaned.append(row)
+
+with open("cleaned_data.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Name", "Marks"])
+    writer.writerows(cleaned)
+
+marks = [row[1] for row in cleaned]
+
+print("Total Students:", len(cleaned))
+print("Average Marks:", sum(marks) / len(marks))
+print("Highest Marks:", max(marks))
+print("Lowest Marks:", min(marks))
+print("Data cleaned successfully!")
